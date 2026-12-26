@@ -26,7 +26,7 @@ jobs:
           PREFIX: ${{ runner.temp }}/xsdk-gcc
           WORK: ${{ runner.temp }}/xsdk-gcc-work
           JOBS: '2'
-        run: "$RUNNER_TEMP/xsdk/tools/toolchain/build.sh"
+        run: bash "$RUNNER_TEMP/xsdk/tools/toolchain/build.sh"
       - name: Build xsdk runtime
         run: make -C "$RUNNER_TEMP/xsdk" -j2 TOOLCHAIN="$RUNNER_TEMP/xsdk-gcc/bin/powerpc-xsdk-elf-"
       - name: Build eFootball 36027 title

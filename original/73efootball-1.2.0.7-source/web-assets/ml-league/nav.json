@@ -1,0 +1,1 @@
+{"_note":"Fractions of the window where the AI Division card sits on the match mode-select page. Calibrate on a device (see MlNav.java); 0.945,0.5 is read off a screenshot of the right-hand card and is a first guess.","aiDivisionCard":[0.945,0.5]}

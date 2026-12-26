@@ -1,0 +1,104 @@
+/* Phone landscape overrides for the Independent Master League (M3). Loaded after style.css, which stays as copied.
+   Target: ~844x390 css px (short landscape). Home = left tile rail + hero; top bar is one thin line. */
+@media (max-height: 480px) {
+  .hub { padding: 8px 18px 8px; display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 16px; }
+  .hub-top { grid-column: 1 / -1; flex-wrap: nowrap; gap: 8px; }
+  .hub-id { gap: 8px; padding: 2px 8px 2px 2px; }
+  .hub-id .emb.md { width: 28px; height: 28px; }
+  .hub-id b { font-size: 15px; line-height: 1.2; }
+  .hub-id span { font-size: 11px; }
+  .hub-util .pill { padding: 5px 14px; font-size: 12px; min-height: 0; }
+
+  .tiles { flex-direction: column; flex-wrap: nowrap; gap: 14px; margin: 6px -8px 0; padding: 8px; overflow-y: auto; overflow-x: visible; }
+  .tile { width: 56px; gap: 4px; }
+  .tile-face { width: 56px; height: 56px; border-radius: 12px; }
+  .tile.on .tile-face { transform: scale(1.1); }
+  .tile.on .tile-cap { transform: none; }
+  .tile-cap { font-size: 11px; }
+  .t-num { font-size: 24px; margin-top: -6px; }
+  .t-sub { bottom: 5px; font-size: 10px; }
+
+  .hero { margin-top: 6px; gap: 12px 24px; min-width: 0; }
+  .hero-info, .hero-info.wide { flex: 1 1 auto; min-width: 0; max-width: none; }
+  .hero-side { display: none; }
+  .hero-kicker { font-size: 12px; margin-bottom: 4px; }
+  .matchup, .hero-info:not(.wide) .matchup { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px 12px; margin: 0; }
+  .matchup .side { gap: 10px; padding: 4px 8px 4px 2px; }
+  .matchup .side .emb.lg { width: 44px; height: 44px; }
+  .matchup .nm { font-size: 20px; line-height: 1.2; }
+  .hero-info:not(.wide) .matchup .vs { padding-left: 0; }
+  .hero-meta { font-size: 11px; margin-top: 2px; }
+  .hero-meta .form span { width: 14px; height: 14px; line-height: 14px; font-size: 9px; }
+  .odds { margin-top: 8px; }
+  .hero-actions { margin: 10px 0 0; gap: 8px; }
+}
+
+/* Pages (standings, ...): back + title on one row, tabs on the next, body takes the rest. */
+@media (max-height: 480px) {
+  .modal-box, .modal-box.wide { width: 100%; padding: 8px 18px 8px; }
+  #modal-body { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 14px; }
+  #modal-body > .page-top { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
+  #modal-body > .page-head { grid-column: 2; grid-row: 1; margin: 0; display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; min-width: 0; }
+  #modal-body > .tabs-bar { grid-column: 1 / -1; grid-row: 2; margin: 6px 0 6px; }
+  #modal-body > .page-body { grid-column: 1 / -1; grid-row: 3; gap: 8px; }
+  .page-top .pill { padding: 5px 14px; font-size: 12px; min-height: 0; }
+  .page-title { font-size: 20px; line-height: 1.2; }
+  .page-ctx { margin: 0; font-size: 12px; }
+  .page-ctx + .hero-meta, .page-head .hero-meta { margin: 0; font-size: 11px; }
+  button.tab { padding: 4px 14px; font-size: 12px; }
+  .panel { padding: 8px 14px 6px; }
+  th, td { padding: 3px 6px; }
+  th { padding-top: 0; font-size: 11px; }
+  td.num, td.pos { font-size: 13px; }
+  .emb { width: 20px; height: 20px; }
+  .form span { width: 15px; height: 15px; line-height: 15px; font-size: 9px; }
+  table.standings .teamcell { gap: 6px; }
+  table.standings .teamcell > span[role="link"] { font-size: 13px; }
+}
+/* style.css falls back to whole-page scrolling for windows shorter than 620px (or narrower than 760px).
+   A landscape phone is exactly that case but should keep the one-screen layout: fixed header, only lists scroll. */
+@media (max-height: 480px) {
+  .modal { overflow: hidden; }
+  .modal-box, .modal-box.wide { height: 100%; min-height: 0; }
+  .hub { height: calc(100 * var(--vh)); min-height: 0; overflow: hidden; }
+  .hero { display: flex; }
+  .page-body, .pane, .panel.fill { display: flex; }
+  .scroller { overflow: auto; margin-right: -12px; padding-right: 12px; }
+  .hero-panel.scroller { overflow: auto; margin-right: 0; padding-right: 10px; }
+  .scroller > table tr:first-child th { position: sticky; }
+  .pane > * + *, .page-body > * + * { margin-top: 0; }
+}
+/* Match report: score row beside the back button, one thin kicker line, tabs, two-column body. */
+@media (max-height: 480px) {
+  #modal-body:has(> .report-head) { grid-template-rows: auto auto auto minmax(0, 1fr); }
+  #modal-body > .report-head { grid-column: 2; grid-row: 1; margin: 0; gap: 10px; }
+  .report-head .team { font-size: 16px; gap: 8px; padding: 0; }
+  .report-head .emb.lg { width: 34px; height: 34px; }
+  .report-head .score { font-size: 32px; padding: 0 6px; }
+  #modal-body > .report-kicker { grid-column: 1 / -1; grid-row: 2; margin: 0 0 2px; font-size: 11px; }
+  #modal-body > .report-pre, #modal-body > .report-tie { display: none; }
+  #modal-body:has(> .report-head) > .tabs-bar { grid-row: 3; margin: 4px 0; }
+  #modal-body:has(> .report-head) > .page-body { grid-row: 4; }
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 8px 12px; }
+  .report-sum { align-items: stretch; }
+  .panel-head { margin: 0 0 6px; font-size: 14px; }
+  .scorers { font-size: 13px; line-height: 1.5; gap: 0 14px; }
+  .motm { margin-top: 8px; padding: 6px 10px; gap: 10px; }
+  .motm .face { width: 36px; height: 36px; }
+  .motm-name { font-size: 15px; }
+  .motm .rating { font-size: 14px; line-height: 22px; min-width: 40px; }
+  .sum-sub { margin: 8px 0 4px; }
+  .top-row { padding: 2px 0; font-size: 13px; }
+  .top-row .face { width: 22px; height: 22px; }
+}
+/* Player tables inside report pages: smaller avatars so ~7 rows fit. */
+@media (max-height: 480px) {
+  table .face { width: 26px; height: 26px; }
+  .mstat { padding: 2px 0; }
+}
+/* History tab: rounds list on the left, that round's results on the right. */
+@media (max-height: 480px) {
+  .split { grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 8px 12px; }
+  button.md-item { padding: 5px 10px; font-size: 13px; }
+  .results .row { padding: 3px 0; }
+}

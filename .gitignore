@@ -1,0 +1,4 @@
+build-xbox360/
+*.xex
+!efootball36027.xex
+__pycache__/

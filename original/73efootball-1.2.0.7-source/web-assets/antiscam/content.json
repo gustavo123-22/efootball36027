@@ -1,0 +1,158 @@
+{
+    "epoch":  1,
+    "title":  {
+                  "zh":  "请先看完这一页",
+                  "en":  "Please read this first"
+              },
+    "lines":  [
+                  {
+                      "img":  "logo-main.webp",
+                      "text":  {
+                                   "zh":  "73efootball是基于efootball27做的**免费**本地纯单机社区交流学习客户端",
+                                   "en":  "73efootball is a **free**, local, offline-only community client for exchange and learning, based on eFootball 27"
+                               },
+                      "voice":  {
+                                    "zh":  "voice/line1.mp3"
+                                }
+                  },
+                  {
+                      "avatar":  {
+                                     "src":  "avatar-73.png"
+                                 },
+                      "text":  {
+                                   "zh":  "我是**73**。目前你们只能在Q群找到我：@7othree\n我没有任何社媒平台，**也不曾收取任何费用**",
+                                   "en":  "I'm **73**. For now you can only find me in the QQ group: @7othree. I have no social media accounts and **have never charged anyone anything**"
+                               },
+                      "voice":  {
+                                    "zh":  "voice/line2.mp3"
+                                }
+                  },
+                  {
+                      "text":  {
+                                   "zh":  "在以下平台以任何名义发布、售卖的，均**不是本人**\n我没有以下的任何平台账号，也绝不会**授权收费**\n**拒绝**任何拿着我的产物__倒卖__、以__教学__、__分享资源__名义++获利++行为",
+                                   "en":  "Anything posted or sold under any name on the platforms below is **not me**.\nI have no accounts on any of them and will never **authorize charging**.\n**Refuse** anyone who uses my work to __resell__ it, or to ++profit++ in the name of __teaching__ or __sharing resources__"
+                               },
+                      "logos":  [
+                                    {
+                                        "img":  "logo-douyin.jpg",
+                                        "name":  {
+                                                     "zh":  "抖音",
+                                                     "en":  "Douyin"
+                                                 }
+                                    },
+                                    {
+                                        "img":  "logo-bilibili.png",
+                                        "name":  {
+                                                     "zh":  "哔哩哔哩",
+                                                     "en":  "Bilibili"
+                                                 }
+                                    },
+                                    {
+                                        "img":  "logo-kuaishou.jpg",
+                                        "name":  {
+                                                     "zh":  "快手",
+                                                     "en":  "Kuaishou"
+                                                 }
+                                    },
+                                    {
+                                        "img":  "logo-xiaohongshu.jpg",
+                                        "name":  {
+                                                     "zh":  "小红书",
+                                                     "en":  "Xiaohongshu"
+                                                 }
+                                    },
+                                    {
+                                        "img":  "logo-xianyu.jpg",
+                                        "name":  {
+                                                     "zh":  "闲鱼",
+                                                     "en":  "Xianyu"
+                                                 }
+                                    }
+                                ],
+                      "voice":  {
+                                    "zh":  "voice/line3.mp3"
+                                }
+                  },
+                  {
+                      "text":  {
+                                   "zh":  "如果你是在以上平台或者其它平台++买++到的，请你立马：\n__寻求退款__、__举报__、__找[[黑心商家]]（倒狗）理论__",
+                                   "en":  "If you ++bought++ this on the platforms above or anywhere else, act right away:\n__ask for a refund__, __report the seller__, __confront the [[scalper]]__"
+                               },
+                      "voice":  {
+                                    "zh":  "voice/line4.mp3"
+                                }
+                  },
+                  {
+                      "text":  {
+                                   "zh":  "我知道这可能对你有点麻烦，但你动动手指就能帮到我，让和你一样的玩家避免被++骗++",
+                                   "en":  "I know this may be a bit of a hassle, but a few taps from you can help me keep players like you from being ++scammed++"
+                               },
+                      "voice":  {
+                                    "zh":  "voice/line5.mp3"
+                                }
+                  }
+              ],
+    "confirm":  {
+                    "prompt":  {
+                                   "zh":  "请手动输入以下文本以进入游戏：",
+                                   "en":  "Type the text below to enter the game:"
+                               },
+                    "phrase":  {
+                                   "zh":  "我愿意帮助更多玩家不再因为73efootball被倒狗骗",
+                                   "en":  "I am willing to help more players stop being scammed by scalpers over 73efootball"
+                               },
+                    "hint":  {
+                                 "zh":  "输入上面的文字",
+                                 "en":  "Type the sentence above"
+                             },
+                    "wrong":  {
+                                  "zh":  "内容不一致，请对照上面的句子再输入",
+                                  "en":  "That does not match. Please type the sentence above"
+                              },
+                    "saveFailed":  {
+                                       "zh":  "确认没能保存，请重试",
+                                       "en":  "Could not save your confirmation. Please retry"
+                                   },
+                    "button":  {
+                                   "zh":  "确认并进入游戏",
+                                   "en":  "Confirm and enter"
+                               },
+                    "voice":  {
+                                  "zh":  "voice/confirm.mp3"
+                              },
+                    "phraseVoice":  {
+                                        "zh":  "voice/phrase.mp3"
+                                    }
+                },
+    "ui":  {
+               "tap":  {
+                           "zh":  "点击继续",
+                           "en":  "Tap to continue"
+                       },
+               "done":  {
+                            "zh":  "看完了，去确认",
+                            "en":  "Done, go confirm"
+                        },
+               "reading":  {
+                               "zh":  "请仔细阅读…",
+                               "en":  "Please read carefully…"
+                           }
+           },
+    "upgrade":  {
+                    "title":  {
+                                  "zh":  "再提醒一次",
+                                  "en":  "A quick reminder"
+                              },
+                    "text":  {
+                                 "zh":  "已更新到新版本。本软件免费，任何收费行为都是倒卖。\n@7othree",
+                                 "en":  "You have updated. This app is free; any charging is resale.\n@7othree"
+                             },
+                    "button":  {
+                                   "zh":  "我知道了",
+                                   "en":  "Got it"
+                               },
+                    "avatar":  {
+                                   "src":  "avatar-73.png"
+                               }
+                }
+}

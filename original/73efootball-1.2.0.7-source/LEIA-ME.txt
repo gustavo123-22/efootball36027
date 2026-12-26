@@ -1,0 +1,72 @@
+73efootball 1.2.0.7 — código-fonte recuperado do APK
+=====================================================
+
+Origem
+- APK: 73efootball-1.2.0.7.apk (981 MB)
+- SHA256: b18cc4802850bb206a4d897fa43701fc2bf29be55b28cd248d3df56e550e0c98
+  (confere com o site oficial https://7othreee.github.io/73football/)
+- Repositório oficial: https://github.com/7othreee/73football
+  ATENÇÃO: esse repositório público NÃO contém código-fonte do app.
+  Ele tem apenas o site (index.html/changelog), imagens e as releases
+  (APKs). O código-fonte nunca foi publicado pelo autor.
+  Este ZIP foi montado descompilando o APK que você enviou.
+
+Pacote Android
+- package: com.efootball73.revival.app
+- versionName: 1.2.0.7
+- Launcher: org.efootballrevival.runtimeprobe.GatewayBootActivity
+  -> com.epicgames.ue4.GameActivity (UE4 4.26, jp.konami.pesam)
+- Engine do jogo: Unreal Engine 4.26 (libUE4.so, 164 MB) — código da
+  Konami, NÃO está descompilado aqui (binário nativo).
+
+O que tem neste ZIP
+1. java-decompiled/ — Java/Kotlin descompilado com jadx (classes4.dex +
+   classes5.dex, 97 arquivos .java). É o código próprio do mod:
+   pacote org.efootballrevival.runtimeprobe (EmbeddedGateway,
+   ResourceInstaller, ApkDelta, MlLeaguePanel, CardDesignerPanel,
+   AntiScamGate, TelegramMembershipGate, DiagnosticExport, etc.)
+   + com.chaquo (Chaquopy) e fi.iki.elonen (NanoHTTPD).
+   Os outros DEX (classes.dex/2/3) são bibliotecas/Konami e não foram
+   incluídos por falta de espaço; o inventário completo está em
+   APK-CONTENTS.txt.
+
+2. web-assets/ — código web que roda dentro do app (servido pelo
+   gateway local): launcher/ (editor de jogador/liga), card-designer/
+   (criador de cartas DIY), ml-league/, antiscam/, face-conversion/,
+   cup-crests (só .json/.js/.css/.html/.svg/.txt/.tsv). 340 arquivos.
+   Os assets pesados do jogo (.pak/.cpk/.ucas/.utoc, ~900 MB da Konami)
+   ficaram de fora — veja APK-CONTENTS.txt para a lista completa.
+
+3. python-chaquopy/ — camada Python (Chaquopy, Python 3.12):
+   - app.imy-extracted/_protected_runtime.py: shim em claro que carrega
+     o runtime congelado de efr/python/_protected_runtime.pyc
+     (recurso de ~330 MB baixado pelo app na 1ª execução; não vem no APK).
+   - app.imy-extracted/_protected_overlay.pyc (33 MB): payloads Python
+     CRIPTOGRAFADOS dos 188 módulos do mod (iml_*, diy_*, cup*, etc.).
+     Os .pyc de ~250 bytes ao lado são só stubs que delegam para esse
+     overlay. Sem o _protected_runtime.pyc baixado, esses módulos não
+     executam nem descompilam — por isso vão como .pyc originais.
+   - Única exceção em claro: storage_manager.pyc (112 KB) é bytecode
+     Python 3.12 comum, mas as ferramentas atuais (uncompyle6/pycdc)
+     não suportam 3.12 bem; vai o .pyc original para você descompilar
+     com pylingual ou similar.
+   - MODULES.txt: lista dos 188 módulos com tamanhos.
+
+4. manifest/ — AndroidManifest.xml e resources.arsc binários originais
+   + arquivos .properties de versão das bibliotecas.
+
+Limitações (o que NÃO é o fonte original)
+- Java: descompilado (jadx) — nomes podem diferir do original e partes
+  com ofuscação/protectores podem vir incompletas.
+- Python principal: criptografado pelo autor de propósito
+  (_protected_overlay). Para recuperar o .py equivalente seria preciso
+  baixar os resources (~5,2 GB) num celular/emulador, extrair
+  efr/python/_protected_runtime.pyc e descriptografar os payloads
+  com a lógica do próprio runtime.
+- Jogo base (UE4/Konami): binário nativo, sem fonte neste ZIP.
+
+Como recompilar (ponto de partida)
+- O projeto Android original não está no APK; com o java-decompiled dá
+  para recriar um projeto Gradle (Chaquopy + NanoHTTPD + AndroidX),
+  mas o runtime Python protegido e os resources precisam ser
+  reconstruídos/baixados do canal oficial.

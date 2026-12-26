@@ -1,0 +1,23 @@
+{
+  "_note": "Home stadium per team id (crest pack ids). lat/lon are public facts (stadium centre, degrees). Teams without an entry get no venue line and an unlocated globe.",
+  "101": { "name": "酋长球场", "en": "Emirates Stadium", "city": "伦敦", "cityEn": "LONDON", "lat": 51.5549, "lon": -0.1084, "cap": 60704 },
+  "102": { "name": "斯坦福桥球场", "en": "Stamford Bridge", "city": "伦敦", "cityEn": "LONDON", "lat": 51.4817, "lon": -0.1910, "cap": 40341 },
+  "103": { "name": "安菲尔德球场", "en": "Anfield", "city": "利物浦", "cityEn": "LIVERPOOL", "lat": 53.4308, "lon": -2.9608, "cap": 61276 },
+  "100": { "name": "老特拉福德球场", "en": "Old Trafford", "city": "曼彻斯特", "cityEn": "MANCHESTER", "lat": 53.4631, "lon": -2.2913, "cap": 74310 },
+  "173": { "name": "伊蒂哈德球场", "en": "Etihad Stadium", "city": "曼彻斯特", "cityEn": "MANCHESTER", "lat": 53.4831, "lon": -2.2004, "cap": 53400 },
+  "179": { "name": "托特纳姆热刺球场", "en": "Tottenham Hotspur Stadium", "city": "伦敦", "cityEn": "LONDON", "lat": 51.6043, "lon": -0.0662, "cap": 62850 },
+  "108": { "name": "诺坎普", "en": "Camp Nou", "city": "巴塞罗那", "cityEn": "BARCELONA", "lat": 41.3809, "lon": 2.1228, "cap": 99354 },
+  "109": { "name": "伯纳乌球场", "en": "Santiago Bernabeu", "city": "马德里", "cityEn": "MADRID", "lat": 40.4531, "lon": -3.6883, "cap": 83186 },
+  "172": { "name": "万达大都会球场", "en": "Metropolitano", "city": "马德里", "cityEn": "MADRID", "lat": 40.4361, "lon": -3.5995, "cap": 70460 },
+  "119": { "name": "圣西罗球场", "en": "San Siro", "city": "米兰", "cityEn": "MILAN", "lat": 45.4781, "lon": 9.1240, "cap": 75923 },
+  "121": { "name": "圣西罗球场", "en": "San Siro", "city": "米兰", "cityEn": "MILAN", "lat": 45.4781, "lon": 9.1240, "cap": 75923 },
+  "120": { "name": "尤文图斯球场", "en": "Allianz Stadium", "city": "都灵", "cityEn": "TURIN", "lat": 45.1096, "lon": 7.6412, "cap": 41507 },
+  "327": { "name": "马拉多纳球场", "en": "Stadio Diego Armando Maradona", "city": "那不勒斯", "cityEn": "NAPLES", "lat": 40.8279, "lon": 14.1931, "cap": 54726 },
+  "127": { "name": "安联球场", "en": "Allianz Arena", "city": "慕尼黑", "cityEn": "MUNICH", "lat": 48.2188, "lon": 11.6247, "cap": 75024 },
+  "126": { "name": "西格纳伊度纳公园", "en": "Signal Iduna Park", "city": "多特蒙德", "cityEn": "DORTMUND", "lat": 51.4926, "lon": 7.4519, "cap": 81365 },
+  "114": { "name": "王子公园球场", "en": "Parc des Princes", "city": "巴黎", "cityEn": "PARIS", "lat": 48.8414, "lon": 2.2530, "cap": 47929 },
+  "191": { "name": "光明球场", "en": "Estadio da Luz", "city": "里斯本", "cityEn": "LISBON", "lat": 38.7527, "lon": -9.1847, "cap": 64642 },
+  "192": { "name": "龙之球场", "en": "Estadio do Dragao", "city": "波尔图", "cityEn": "PORTO", "lat": 41.1618, "lon": -8.5835, "cap": 50033 },
+  "116": { "name": "约翰·克鲁伊夫球场", "en": "Johan Cruijff Arena", "city": "阿姆斯特丹", "cityEn": "AMSTERDAM", "lat": 52.3143, "lon": 4.9419, "cap": 54990 },
+  "181": { "name": "里昂球场", "en": "Groupama Stadium", "city": "里昂", "cityEn": "LYON", "lat": 45.7653, "lon": 4.9822, "cap": 59186 }
+}

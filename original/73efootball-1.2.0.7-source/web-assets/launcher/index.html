@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d17">
+<title>73efootball</title>
+<link rel="stylesheet" href="launcher.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<main class="shell" id="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true"><svg viewBox="22 16 64 76" fill="currentColor"><polygon points="54,18 82,34 54,50 26,34" opacity=".95"/><polygon points="26,38 52,53 52,90 26,74" opacity=".55"/><polygon points="82,38 56,53 56,90 82,74" opacity=".78"/></svg></div>
+    <div class="brand">
+      <div class="name"><b id="title">73efootball</b><span id="ver"></span></div>
+      <p id="subtitle"></p>
+    </div>
+    <button class="chip" id="lang" type="button">语言 / Language</button>
+  </header>
+
+  <section class="strip" aria-live="polite">
+    <div class="line"><i class="dot"></i><p id="status"></p></div>
+    <div class="meter" id="meter"><i></i></div>
+    <p class="progress" id="progress"></p>
+    <p class="progress stuck" id="stuck" hidden data-t="如果遇到载入资源卡住的情况，请切一下到资源安装包到前台再切回去。\n如果游戏进入黑屏退出再进一次即可"></p>
+  </section>
+
+  <section class="page" id="home">
+    <button class="launch" id="enter" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+      <span data-t="进入游戏"></span>
+    </button>
+    <button class="dlres" id="download-res" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      <span class="dlres-t"><b id="download-res-title" data-t="下载资源"></b><small id="download-res-sub"></small></span>
+    </button>
+    <button class="dlres upd" id="app-update" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>
+      <span class="dlres-t"><b id="app-update-title" data-t="App 有新版本"></b><small id="app-update-sub"></small></span>
+      <span class="upd-go" data-t="查看"></span>
+    </button>
+    <button class="dlres upd" id="res-update" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+      <span class="dlres-t"><b data-t="发现资源更新"></b><small id="res-update-sub"></small></span>
+      <span class="upd-go" data-t="查看"></span>
+    </button>
+    <div class="foot">
+      <button class="link" id="repair" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span data-t="重新检查并修复资源"></span></button>
+      <button class="link" id="check-update" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-t="检查更新"></span></button>
+    </div>
+    <div class="draw-count" id="draw-count" role="group" aria-labelledby="draw-count-title">
+      <span id="draw-count-title" data-t="普通卡池抽数">普通卡池抽数</span>
+      <div class="draw-choices">
+        <label><input type="radio" name="draw-count" value="10"><span>10</span></label>
+        <label><input type="radio" name="draw-count" value="20"><span>20</span></label>
+        <label><input type="radio" name="draw-count" value="30" checked><span>30</span></label>
+      </div>
+    </div>
+    <p class="draw-hint" id="draw-hint" hidden data-t="游戏已经进入，请先关闭游戏并重新打开。"></p>
+    <div class="home-sum" id="home-sum" hidden><i></i><span id="home-sum-text"></span></div>
+    <div class="home-recent" id="home-recent" hidden><p class="sec-h" data-t="最近查看"></p><div class="home-recent-row" id="home-recent-row"></div></div>
+    <p class="sec-h" data-t="快捷入口"></p>
+    <div class="quick-grid">
+      <button class="quick" data-go="players" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><b data-t="球员编辑器"></b><small data-t="培养、技能、增能、全库选人"></small></button>
+      <button class="quick" data-go="cards" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b data-t="制卡工坊"></b><small data-t="背景、卡面与球员属性"></small></button>
+      <button class="quick" data-go="saves" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v6h8V4M8 20v-6h8v6"/></svg><b data-t="存档管理"></b><small data-t="升级、去重、导入导出"></small></button>
+      <button class="quick" data-go="about" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><b data-t="关于"></b><small data-t="版本信息与功能设置"></small></button>
+    </div>
+    <details class="tips" id="tips">
+      <summary data-t="使用提示"></summary>
+      <p data-t="培养加点 / 状态 ABCD / 技能与增能 / 全数据库选人"></p>
+      <p data-t="资源缺失：安装离线资源包后进入游戏，自动导入。\n资源完整：直接进入。覆盖更新保留资源与存档；请勿清除数据或卸载主游戏。"></p>
+      <p class="hl" data-t="如果遇到载入资源卡住的情况，请切一下到资源安装包到前台再切回去。\n如果游戏进入黑屏退出再进一次即可"></p>
+      <button class="link" id="native-launcher" type="button" data-t="使用兼容界面">使用兼容界面</button>
+    </details>
+  </section>
+
+
+  <section class="page" id="players" hidden><div id="ed-root"></div><button class="link" id="native-editor" type="button">打开原生球员编辑器</button></section>
+
+  <section class="page" id="cards" hidden>
+    <button class="studio-tile" id="open-designer" type="button" aria-label="打开制卡工坊">
+      <svg class="studio-art" viewBox="0 0 150 130" aria-hidden="true">
+        <defs><linearGradient id="studioCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a0ff"/><stop offset="1" stop-color="#7a4fd0"/></linearGradient></defs>
+        <rect x="34" y="14" width="78" height="104" rx="12" fill="#2b1f45" stroke="#6f56a3" stroke-width="2" transform="rotate(-9 73 66)"/>
+        <rect x="46" y="10" width="78" height="104" rx="12" fill="url(#studioCard)" transform="rotate(6 85 62)"/>
+        <g transform="rotate(6 85 62)" fill="#1d102c" opacity=".88"><circle cx="85" cy="52" r="15"/><path d="M57 106c2-20 14-30 28-30s26 10 28 30z"/></g>
+        <g transform="rotate(6 85 62)" fill="#fff"><rect x="56" y="22" width="22" height="6" rx="3" opacity=".9"/><circle cx="108" cy="26" r="4"/></g>
+      </svg>
+      <span class="studio-badge"><b>DIY</b><em>PLAYER</em></span>
+    </button>
+    <button class="studio-tile" id="open-faces" type="button" aria-label="脸模库">
+      <svg class="studio-art" viewBox="0 0 150 130" aria-hidden="true">
+        <defs><linearGradient id="faceCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe0d0"/><stop offset="1" stop-color="#6a5ad0"/></linearGradient></defs>
+        <rect x="34" y="14" width="78" height="104" rx="12" fill="#1f2a3d" stroke="#4f6aa3" stroke-width="2" transform="rotate(-9 73 66)"/>
+        <rect x="46" y="10" width="78" height="104" rx="12" fill="url(#faceCard)" transform="rotate(6 85 62)"/>
+        <g transform="rotate(6 85 62)" fill="none" stroke="#10182a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M64 38v-8h8M98 30h8v8M106 82v8h-8M72 90h-8v-8"/><ellipse cx="85" cy="60" rx="14" ry="18"/><path d="M78 56v3M92 56v3M79 68q6 5 12 0"/></g>
+      </svg>
+      <span class="studio-badge"><b>FACE</b><em>MODEL</em></span>
+    </button>
+    <button class="studio-tile" id="open-coach" type="button" aria-label="教练工坊">
+      <svg class="studio-art" viewBox="0 0 150 130" aria-hidden="true">
+        <defs><linearGradient id="coachCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset="1" stop-color="#d16a5a"/></linearGradient></defs>
+        <rect x="34" y="14" width="78" height="104" rx="12" fill="#35261f" stroke="#a3714f" stroke-width="2" transform="rotate(-9 73 66)"/>
+        <rect x="46" y="10" width="78" height="104" rx="12" fill="url(#coachCard)" transform="rotate(6 85 62)"/>
+        <g transform="rotate(6 85 62)" fill="#2c1610" opacity=".9"><circle cx="85" cy="50" r="14"/><path d="M58 106c2-20 14-30 27-30s25 10 27 30z"/><path d="M71 78l14 12 14-12-4 28H75z" fill="#ffe9c4"/></g>
+      </svg>
+      <span class="studio-badge"><b>COACH</b><em>MANAGER</em></span>
+    </button>
+  </section>
+
+  <section class="page" id="saves" hidden>
+    <div class="stack">
+      <div class="grid2">
+        <button class="row" id="max-level" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="row-t"><b data-t="一键升级加点"></b><small data-t="未满级球员"></small></span></button>
+        <button class="row" id="dedupe" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><span class="row-t"><b data-t="清理重复球员"></b><small data-t="仅未满级"></small></span></button>
+      </div>
+      <div class="grid2">
+        <button class="row" id="export" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span class="row-t"><b data-t="导出存档"></b></span></button>
+        <button class="row" id="import" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></span><span class="row-t"><b data-t="导入存档"></b></span></button>
+      </div>
+      <div class="grid2">
+        <button class="row" id="export-diy" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v7M9 12l3 3 3-3"/></svg></span><span class="row-t"><b data-t="一键导出全部 DIY 球员"></b></span></button>
+        <button class="row" id="open-storage" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="row-t"><b data-t="存储管理 · 扫描与清理"></b></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="about" hidden>
+    <div class="about-brand"><button class="brand-link" id="about-tg" type="button"><b>73efootball</b><span>TG ↗</span></button><p id="about-version"></p></div>
+    <div class="grid2 about-actions">
+      <button class="row" id="about-language" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="row-t"><b data-t="语言 / Language"></b><small id="about-language-value"></small></span></button>
+      <button class="row" id="about-cn-names" type="button" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M12 3v3M7 6c1 4 4 8 10 10M17 6c-1 4-4 8-10 10"/></svg></span><span class="row-t"><b data-t="球员中文名"></b><small id="about-cn-names-value"></small></span></button>
+      <button class="row" id="about-native" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><span class="row-t"><b data-t="使用兼容界面"></b></span></button>
+      <button class="row" id="export-diagnostics" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="row-t"><b data-t="导出错误日志"></b></span></button>
+      <button class="row" id="repair2" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><span class="row-t"><b data-t="重新检查并修复资源"></b></span></button>
+      <button class="row" id="check-update2" type="button" hidden><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span class="row-t"><b data-t="检查更新"></b><small data-t="App、资源与更新通道"></small></span></button>
+      <button class="row" id="import-pack" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg></span><span class="row-t"><b data-t="导入资源包"></b><small data-t="网盘 / QQ 下载的资源包"></small></span></button>
+    </div>
+  </section></main>
+
+<nav class="dock" id="dock" aria-label="导航">
+  <button data-page="players" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span data-t="球员"></span></button>
+  <button data-page="cards" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span data-t="制卡"></span></button>
+  <button data-page="home" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span data-t="首页"></span></button>
+  <button data-page="saves" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v6h8V4M8 20v-6h8v6"/></svg><span data-t="存档"></span></button>
+  <button data-page="about" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span data-t="关于"></span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title"></h2>
+    <p class="body" id="sheet-body"></p>
+    <div id="sheet-extra"></div>
+    <div class="row-actions" id="sheet-actions"></div>
+  </div>
+</div>
+
+<div class="scrim" id="dlp" hidden>
+  <div class="sheet dlp" role="dialog" aria-modal="true" aria-labelledby="dlp-title">
+    <h2 id="dlp-title" data-t="下载资源"></h2>
+    <p class="dlp-phase" id="dlp-phase"></p>
+    <div class="dlp-pct"><b id="dlp-pct">0</b><span>%</span></div>
+    <div class="dlp-bar"><i id="dlp-bar"></i></div>
+    <div class="dlp-grid">
+      <div><small data-t="已完成"></small><b id="dlp-done">—</b></div>
+      <div><small data-t="速度"></small><b id="dlp-speed">—</b></div>
+      <div><small data-t="剩余时间"></small><b id="dlp-eta">—</b></div>
+    </div>
+    <p class="dlp-note" data-t="可以暂停，也可以放到后台继续；已下载的部分会保留，下次接着下载。建议连接 Wi-Fi。"></p>
+    <div class="row-actions">
+      <button class="btn" id="dlp-bg" type="button" data-t="后台运行"></button>
+      <button class="btn danger" id="dlp-pause" type="button" data-t="暂停"></button>
+    </div>
+  </div>
+</div>
+
+<script src="launcher-startup.js"></script>
+<script src="ui-locales.js"></script>
+<script src="diy-en.js"></script>
+<script src="ui-localization.js"></script>
+<script src="editor-core.js"></script>
+<script src="editor-util.js"></script>
+<script src="editor-store.js"></script>
+<script src="editor-ui.js"></script>
+<script src="editor-dev.js"></script>
+<script src="editor-pos.js"></script>
+<script src="editor-misc.js"></script>
+<script src="editor-catalog.js"></script>
+<script src="editor-compare.js"></script>
+<script src="editor-detail.js"></script>
+<script src="editor-list.js"></script>
+<script src="launcher-texts.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

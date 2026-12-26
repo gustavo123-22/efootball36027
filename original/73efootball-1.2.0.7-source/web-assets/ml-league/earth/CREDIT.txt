@@ -1,0 +1,12 @@
+﻿Earth night texture (app/earth/night_2048.jpg)
+Source: NASA Earth Observatory / Visible Earth, "Earth at Night / Black Marble 2016, global colour map",
+file BlackMarble_2016_01deg.jpg (3600x1800), downloaded 2026-11-12 from
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+Original SHA256 D87DE751A264E4F8FF69C68DE5DAB9606DAEE87A6F15AE743C93200743BD7EC1 (779,638 bytes, kept in work/ml-league-ui/_downloads/).
+Resized to 2048x1024, JPEG q86. Credit line for the About page: "Earth at night: NASA Earth Observatory / NOAA NGDC".
+NASA's own usage page was not read when downloading (the data page carries no licence text); NASA imagery is generally free to use with credit - check NASA media usage guidelines before distributing.
+
+Upgrade 2026-11-12: earth textures are now resized from BlackMarble_2016_3km.jpg (13500x6750, 8,106,233 bytes,
+SHA256 230AAC448AE68C358BE433DD518888CCCB3A85CCF66F7B44326441C324AD6725, same NASA page/folder as above, original kept in
+work/ml-league-ui/_downloads/nasa-black-marble-2016-3km/). night_4096.jpg (4096x2048) is the default; night_2048.jpg (2048x1024) is the
+low-memory fallback. The earlier 0.1deg source is still in _downloads/nasa-black-marble-2016/.

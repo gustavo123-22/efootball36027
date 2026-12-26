@@ -1,0 +1,8 @@
+EFR-ONLINE-1
+channel	https://7othreee.github.io/73football/stable.txt
+channel	https://fastly.jsdelivr.net/gh/7othreee/73football@main/stable.txt
+channel	https://cdn.jsdelivr.net/gh/7othreee/73football@main/stable.txt
+channel.beta	https://7othreee.github.io/73football/beta.txt
+channel.beta	https://fastly.jsdelivr.net/gh/7othreee/73football@main/beta.txt
+channel.beta	https://cdn.jsdelivr.net/gh/7othreee/73football@main/beta.txt
+key	MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMtldMmGi1WdPhaGuJ3gkSYsp/8fhr2SA4Zt+HtCLOZ6YOmZozQg/DZS4URv2KjAvKVvkKf04Ccg4ci687GbT1Q==
